@@ -6,123 +6,122 @@
 [![CI](https://github.com/camelyello-88/llmstat/actions/workflows/ci.yml/badge.svg)](https://github.com/camelyello-88/llmstat/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-### See what your LLM calls _actually_ cost — in real time.
+### 实时查看你的 LLM 调用到底花了多少钱。
 
-A modern, playful terminal dashboard that sits in front of **any OpenAI-compatible API**
-(OpenAI, DeepSeek, OpenRouter, LiteLLM, vLLM, Ollama, your own gateway…) and shows you
-live token usage, cost, and latency. No SDK changes. No cloud. No account.
+一个现代、好玩的终端仪表盘，架设在你使用的**任何 OpenAI 兼容 API** 前面
+（OpenAI、DeepSeek、OpenRouter、LiteLLM、vLLM、Ollama、你自己的网关……），
+实时显示 token 用量、费用和延迟。无需修改 SDK。无需云端。无需账号。
 
-`pip install llmstat` → point your base URL at it → watch the numbers move.
+`pip install llmstat` → 把 base URL 指向它 → 看着数字跳动。
 
 <table>
 <tr>
-<td align="center"><b>Light</b><br><img src="docs/light.svg" alt="llmstat light theme" width="420"></td>
-<td align="center"><b>Dark</b><br><img src="docs/dark.svg" alt="llmstat dark theme" width="420"></td>
+<td align="center"><b>浅色主题</b><br><img src="docs/light.svg" alt="LLMWatch 浅色主题" width="420"></td>
+<td align="center"><b>深色主题</b><br><img src="docs/dark.svg" alt="LLMWatch 深色主题" width="420"></td>
 </tr>
 </table>
 
-<sub>Two pastel themes — toggle with <code>d</code>. Today / all-time with <code>t</code>.</sub>
+<sub>两种柔和配色主题 — 按 <code>d</code> 切换。按 <code>t</code> 切换今日/全部数据。</sub>
 
 </div>
 
 ---
 
-## Why
+## 为什么选择 LLMWatch
 
-You're an indie dev shipping with LLMs — self-hosted models, a personal gateway, a couple of
-pay-as-you-go API keys — and you have no idea what you're spending until the invoice lands.
-The big observability platforms (Helicone, Langfuse…) are built for enterprise: hosted,
-signup-walled, dashboard-heavy, and hungry for your data. **llmstat** is the opposite — for
-the dev who just wants _the number_: one tiny local proxy, one SQLite file, one good-looking TUI.
+你是一个用 LLM 开发产品的独立开发者 — 自部署模型、个人网关、几个按量付费的 API key —
+在账单送到之前，你根本不知道自己花了多少钱。那些大型可观测平台（Helicone、Langfuse……）是为企业打造的：
+托管服务、需要注册、满是仪表盘、还觊觎你的数据。**LLMWatch** 恰恰相反 —
+为那些只想要一个数字的开发者而生：一个轻量本地代理，一个 SQLite 文件，一个漂亮的终端界面。
 
-- 🪶 **Zero code changes** — it's a drop-in proxy. Change one base URL.
-- 🔌 **Provider-agnostic** — anything that speaks the OpenAI API works.
-- 🌊 **Streaming-aware** — reads usage from SSE chunks, not just plain responses.
-- 💸 **Cost, not just tokens** — built-in pricing table, override your own rates.
-- 🔒 **Local-first** — your prompts never touch our anything. There is no "our anything".
+- 🪶 **零代码改动** — 它就是一个即插即用的代理。改一行 base URL 即可。
+- 🔌 **不挑供应商** — 任何兼容 OpenAI API 的服务都能用。
+- 🌊 **感知流式响应** — 从 SSE 数据块中读取用量，而不仅仅是普通响应。
+- 💸 **费用，不只是 token** — 内置定价表，也可以自定义你用的费率。
+- 🔒 **本地优先** — 你的提示词不会触达我们的任何东西。因为根本就没有"我们的任何东西"。
 
-## Install
+## 安装
 
 ```bash
 pip install llmstat
 ```
 
-## 60-second tour (no API key needed)
+## 60 秒快速体验（无需 API key）
 
 ```bash
-llmstat demo      # seed some realistic sample traffic
-llmstat dash      # open the dashboard
-llmstat top       # or just a one-line status bar
+llmstat demo      # 生成一些模拟的真实流量数据
+llmstat dash      # 打开仪表盘
+llmstat top       # 或者只看一行状态栏
 ```
 
-Press `t` to flip between **today** and **all-time**, `r` to refresh, `q` to quit.
+按 `t` 在**今日**和**全部**之间切换，按 `r` 刷新，按 `q` 退出。
 
-## Real usage
+## 实际使用
 
-**1. Start the proxy** in front of your provider:
+**1. 启动代理**，架在你的供应商前面：
 
 ```bash
 llmstat serve --upstream https://api.openai.com
-# llmstat proxy -> https://api.openai.com
-# point your client base_url at: http://127.0.0.1:8787/v1
+# llmstat 代理 -> https://api.openai.com
+# 把客户端的 base_url 指向：http://127.0.0.1:8787/v1
 ```
 
-**2. Point your client at it** — only the base URL changes:
+**2. 把客户端指向它** — 只需要改 base URL：
 
 ```python
 from openai import OpenAI
 
-client = OpenAI(base_url="http://127.0.0.1:8787/v1")  # was: the real URL
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")  # 原来是真实 URL
 client.chat.completions.create(
     model="gpt-5-mini",
-    messages=[{"role": "user", "content": "hi"}],
+    messages=[{"role": "user", "content": "你好"}],
 )
 ```
 
-**3. Watch it live** in another terminal:
+**3. 在另一个终端窗口实时查看**：
 
 ```bash
 llmstat dash
 ```
 
-That's it. Every call your app makes now shows up with tokens, cost, and latency.
+就这样。你的应用发起的每次调用都会显示 token 用量、费用和延迟。
 
-### Tag your traffic (optional)
+### 给流量打标签（可选）
 
-Send an `X-Llmstat-Project` header and llmstat will group spend by project —
-handy when one machine drives several apps.
+发送 `X-Llmstat-Project` 请求头，LLMWatch 会按项目分组统计花费 —
+当一台机器驱动多个应用时非常方便。
 
-### Fix or add pricing
+### 修改或添加定价
 
-Models change prices constantly. Drop a `~/.llmstat/pricing.json` to override:
+模型价格经常变动。在 `~/.llmstat/pricing.json` 中自定义：
 
 ```json
 { "my-self-hosted-llama": [0.0, 0.0], "gpt-5.5-pro": [2.5, 15.0] }
 ```
 
-Values are USD per **1M** tokens: `[input, output]`.
+数值为每 **100万** token 的美元价格：`[输入, 输出]`。
 
-## How it works
+## 工作原理
 
 ```
-your app ──▶ llmstat proxy ──▶ real LLM API
+你的应用 ──▶ LLMWatch 代理 ──▶ 真实 LLM API
                   │
-                  └─▶ SQLite (~/.llmstat/usage.db) ──▶ TUI dashboard
+                  └─▶ SQLite (~/.llmstat/usage.db) ──▶ 终端仪表盘
 ```
 
-The proxy forwards requests untouched and reads the standard `usage` block out of the
-response (for streams, it tees the SSE and grabs the final usage chunk). Nothing is
-buffered to disk except the counts you see.
+代理原封不动地转发请求，并从响应中读取标准的 `usage` 块
+（对于流式响应，它会分流 SSE 数据并抓取最后的 usage 数据块）。
+除了你看到的统计数据之外，不会把任何东西写入磁盘。
 
-## Roadmap
+## 路线图
 
-- [x] `llmstat top` — a one-line live status bar (`--watch` to refresh)
-- [ ] Budgets & alerts (warn at $X/day)
-- [ ] Export to CSV / Prometheus
-- [ ] Per-project & per-key breakdown views
+- [x] `llmstat top` — 单行实时状态栏（`--watch` 持续刷新）
+- [ ] 预算与告警（每日花费达到 $X 时警告）
+- [ ] 导出为 CSV / Prometheus
+- [ ] 按项目、按 key 的分类视图
 
-Ideas and PRs welcome — see an issue you'd like? Open one.
+欢迎提想法和 PR — 看到感兴趣的问题？直接开一个 issue。
 
-## License
+## 许可证
 
-MIT © llmstat contributors
+MIT © LLMWatch 贡献者
