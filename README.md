@@ -1,12 +1,12 @@
 <div align="center">
 
-# 👁️ llmstat
+# 👁️ LLMWatch
 
 [![PyPI](https://img.shields.io/pypi/v/llmstat.svg)](https://pypi.org/project/llmstat/)
 [![CI](https://github.com/camelyello-88/llmstat/actions/workflows/ci.yml/badge.svg)](https://github.com/camelyello-88/llmstat/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-### See what your LLM calls *actually* cost — in real time.
+### See what your LLM calls _actually_ cost — in real time.
 
 A modern, playful terminal dashboard that sits in front of **any OpenAI-compatible API**
 (OpenAI, DeepSeek, OpenRouter, LiteLLM, vLLM, Ollama, your own gateway…) and shows you
@@ -33,7 +33,7 @@ You're an indie dev shipping with LLMs — self-hosted models, a personal gatewa
 pay-as-you-go API keys — and you have no idea what you're spending until the invoice lands.
 The big observability platforms (Helicone, Langfuse…) are built for enterprise: hosted,
 signup-walled, dashboard-heavy, and hungry for your data. **llmstat** is the opposite — for
-the dev who just wants *the number*: one tiny local proxy, one SQLite file, one good-looking TUI.
+the dev who just wants _the number_: one tiny local proxy, one SQLite file, one good-looking TUI.
 
 - 🪶 **Zero code changes** — it's a drop-in proxy. Change one base URL.
 - 🔌 **Provider-agnostic** — anything that speaks the OpenAI API works.
@@ -97,7 +97,7 @@ handy when one machine drives several apps.
 Models change prices constantly. Drop a `~/.llmstat/pricing.json` to override:
 
 ```json
-{ "my-self-hosted-llama": [0.0, 0.0], "gpt-5.5-pro": [2.50, 15.00] }
+{ "my-self-hosted-llama": [0.0, 0.0], "gpt-5.5-pro": [2.5, 15.0] }
 ```
 
 Values are USD per **1M** tokens: `[input, output]`.
